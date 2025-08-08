@@ -1,0 +1,35 @@
+-- Création de la table tasks
+CREATE TABLE tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    status ENUM('à faire', 'en cours', 'terminée') DEFAULT 'à faire',
+    priority ENUM('basse', 'moyenne', 'haute') DEFAULT 'moyenne',
+    due_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insertion de 20 entrées aléatoires
+INSERT INTO tasks (title, description, status, priority, due_date)
+VALUES
+('Acheter des fournitures', 'Acheter du papier et des stylos pour le bureau', 'à faire', 'moyenne', '2025-08-15'),
+('Préparer la réunion', 'Créer la présentation PowerPoint pour lundi', 'en cours', 'haute', '2025-08-12'),
+('Nettoyer le bureau', 'Organiser et nettoyer la salle de réunion', 'terminée', 'basse', '2025-08-05'),
+('Envoyer les factures', 'Envoyer les factures du mois aux clients', 'à faire', 'haute', '2025-08-20'),
+('Mettre à jour le site web', 'Ajouter les dernières actualités sur le site', 'en cours', 'moyenne', '2025-08-18'),
+('Appeler le fournisseur', 'Confirmer la livraison prévue vendredi', 'terminée', 'basse', '2025-08-06'),
+('Organiser le planning', 'Planifier les horaires de la semaine prochaine', 'à faire', 'moyenne', '2025-08-14'),
+('Réviser le code', 'Passer en revue le code PHP pour optimiser', 'en cours', 'haute', '2025-08-13'),
+('Archiver les documents', 'Mettre à jour les archives de l’année passée', 'terminée', 'basse', '2025-08-02'),
+('Former un nouvel employé', 'Présenter les procédures internes', 'à faire', 'haute', '2025-08-21'),
+('Tester l’application', 'Faire des tests fonctionnels et corriger les bugs', 'en cours', 'moyenne', '2025-08-16'),
+('Commander du café', 'Réapprovisionner la machine à café', 'terminée', 'basse', '2025-08-01'),
+('Écrire un rapport', 'Rapport mensuel de performance', 'à faire', 'haute', '2025-08-19'),
+('Mettre à jour la base de données', 'Ajouter les nouveaux clients', 'en cours', 'moyenne', '2025-08-17'),
+('Installer une imprimante', 'Nouvelle imprimante pour le service marketing', 'terminée', 'basse', '2025-08-04'),
+('Réparer l’ordinateur', 'Problème avec le PC du service comptabilité', 'à faire', 'haute', '2025-08-22'),
+('Faire l’inventaire', 'Vérifier le stock de fournitures', 'en cours', 'moyenne', '2025-08-15'),
+('Configurer un compte email', 'Nouvel employé à intégrer dans Outlook', 'terminée', 'basse', '2025-08-03'),
+('Rédiger un article de blog', 'Nouveau billet sur les tendances du marché', 'à faire', 'moyenne', '2025-08-18'),
+('Mettre à jour le manuel interne', 'Ajouter les nouvelles procédures', 'en cours', 'haute', '2025-08-16');
