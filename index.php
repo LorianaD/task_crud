@@ -9,23 +9,34 @@
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         // définir les variables, et récuperer les données entrées
-        $titleTask = htmlspecialchars(trim($_POST["title-task"])) ?? "";
-        $descriptionTask = htmlspecialchars(trim($_POST["description-task"])) ?? "";
-        $status = htmlspecialchars(trim($_POST["status"])) ?? "";
-        $priority = htmlspecialchars(trim($_POST["priority"])) ?? "";
+        $titleTask = htmlspecialchars(trim($_POST["title-task"]?? ""));
+        $descriptionTask = htmlspecialchars(trim($_POST["description-task"]?? ""));
+        $status = htmlspecialchars(trim($_POST["status"]?? ""));
+        $priority = htmlspecialchars(trim($_POST["priority"]?? ""));
         $dueDate = $_POST["due-date"] ?? null;
 
         if (!empty($titleTask)) {
 
             // inserer des donnees / CREATE
             $sql = "
-            INSERT INTO tasks (title, description, status, priority, due_date, created_at, updated_at)
+            INSERT INTO tasks (title, description, `status`, priority, due_date, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, NOW(), NOW())
             "; // NOW() fonction qui renvoye la date de maintenant.
 
-            $inserttask = $pdo -> prepare($sql);
+            $inserttask = $pdo->prepare($sql);
 
-            $inserttask -> execute([$titleTask, $descriptionTask, $status, $priority, $dueDate]);
+            if (!$inserttask -> execute([
+                $titleTask,
+                $descriptionTask,
+                $status,
+                $priority,
+                $dueDate
+            ])) {
+                echo "✅ Insertion réussie";
+            } else {
+                $errorInfo = $inserttask->errorInfo();
+                echo "❌ Erreur SQL : " . $errorInfo[2];
+            }
         
         }
 
@@ -57,14 +68,14 @@
             <input type="text" name="title-task" id="title-task" placeholder="Tâche" class="enter-intem">
             <input type="text" name="description-task" id="description-task" placeholder="déscription" class="enter-intem">
             <select name="status" id="status" class="enter-intem">
-                <option value="to-do">à faire</option>
-                <option value="in-progress">en cours</option>
-                <option value="completed">terminée</option>
+                <option value="à faire">à faire</option>
+                <option value="en courss">en cours</option>
+                <option value="terminée">terminée</option>
             </select>
             <select name="priority" id="priority" class="enter-intem">
-                <option value="hight">haute</option>
-                <option value="middle">moyenne</option>
-                <option value="low">basse</option>
+                <option value="haute">haute</option>
+                <option value="moyenne">moyenne</option>
+                <option value="basse">basse</option>
             </select>
             <input type="date" name="due-date" id="due-date" class="enter-intem">
             <input type="submit" value="Ajouté" class="enter-intem">
